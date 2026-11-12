@@ -1,0 +1,37 @@
+{% load i18n %}{# fushat e filtrit sipas veturës; përdoret te Ballina dhe Produktet #}
+<div>
+    <label for="f-make">{% trans 'Marka' %}</label>
+    <select name="make" id="f-make">
+        <option value="">{% trans 'Të gjitha' %}</option>
+        {% for mk in makes %}<option value="{{ mk.id }}" {% if sel_make == mk.id %}selected{% endif %}>{{ mk.name }}</option>{% endfor %}
+    </select>
+</div>
+<div>
+    <label for="f-model">{% trans 'Modeli' %}</label>
+    <select name="model" id="f-model">
+        <option value="">{% trans 'Të gjitha' %}</option>
+        {% for m in car_models %}<option value="{{ m.id }}" data-make="{{ m.make_id }}" {% if sel_model == m.id %}selected{% endif %}>{{ m.name }}</option>{% endfor %}
+    </select>
+</div>
+<div>
+    <label for="f-year">{% trans 'Viti' %}</label>
+    <select name="year" id="f-year">
+        <option value="">{% trans 'Çdo vit' %}</option>
+        {% for y in years %}<option value="{{ y }}" {% if sel_year == y %}selected{% endif %}>{{ y }}</option>{% endfor %}
+    </select>
+</div>
+<script>
+(function () {
+    var make = document.getElementById('f-make'), model = document.getElementById('f-model');
+    function sync() {
+        var chosen = make.value;
+        Array.prototype.forEach.call(model.options, function (o) {
+            if (!o.value) return;
+            var show = !chosen || o.dataset.make === chosen;
+            o.hidden = !show; o.disabled = !show;
+            if (!show && o.selected) model.value = '';
+        });
+    }
+    make.addEventListener('change', sync); sync();
+})();
+</script>

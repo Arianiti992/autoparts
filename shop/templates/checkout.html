@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans 'Porosit' %}{% endblock %}
+{% block container_class %}narrow{% endblock %}
+{% block content %}
+<h1 class="page-title">{% trans 'Përfundo porosinë' %}</h1>
+<div class="two-col">
+    <form class="panel-box" method="post" novalidate>
+        {% csrf_token %}
+        <h3 style="margin-top:0">{% trans 'Të dhënat e dërgesës' %}</h3>
+        {% for f in form %}
+            <label for="{{ f.id_for_label }}">{{ f.label }}</label>
+            {{ f }}
+            {% for e in f.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+        {% endfor %}
+        <button class="btn" type="submit" style="margin-top:16px">{% trans 'Konfirmo porosinë' %}</button>
+    </form>
+    <div class="panel-box" style="align-self:start">
+        <h3 style="margin-top:0">{% trans 'Përmbledhja' %}</h3>
+        <ul class="summary-list">
+            {% for i in items %}<li><span>{{ i.product.name }} × {{ i.quantity }}</span><span>{{ i.subtotal }} €</span></li>{% endfor %}
+        </ul>
+        <p class="total-line"><strong>{% blocktrans with total=total %}Totali: {{ total }} €{% endblocktrans %}</strong></p>
+        <p class="muted small-text">{% trans 'Pagesa bëhet në dorëzim. Statusin e porosisë e ndjek te “Porositë”.' %}</p>
+    </div>
+</div>
+{% endblock %}

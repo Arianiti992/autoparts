@@ -1,0 +1,39 @@
+{% extends 'panel/base_panel.html' %}
+{% load i18n %}
+{% block title %}{% trans 'Produktet & stoku' %}{% endblock %}
+{% block panel %}
+<div class="toolbar">
+    <h1 style="margin:0">{% trans 'Produktet & stoku' %}</h1>
+    <a class="btn" href="{% url 'panel_product_add' %}">+ {% trans 'Produkt i ri' %}</a>
+</div>
+<div class="toolbar">
+    <form method="get">
+        <input type="search" name="q" value="{{ q }}" placeholder="{% trans 'Kërko produkt ose kategori' %}">
+        <label class="check"><input type="checkbox" name="low" value="1" {% if low %}checked{% endif %}> {% blocktrans with n=low_limit %}Vetëm stok i ulët (≤ {{ n }}){% endblocktrans %}</label>
+        <button class="btn dark small">{% trans 'Filtro' %}</button>
+    </form>
+</div>
+<div class="table-wrap"><table class="data">
+    <tr><th></th><th>{% trans 'Emri' %}</th><th>{% trans 'Kategoria' %}</th><th>{% trans 'Çmimi' %}</th><th>{% trans 'Stoku' %}</th><th></th></tr>
+    {% for p in products %}
+    <tr>
+        <td>{% if p.image %}<img class="thumb" src="{{ p.image.url }}" alt="">{% else %}<div class="thumb"></div>{% endif %}</td>
+        <td>{{ p.name }}{% if p.is_universal %} <span class="tag">{% trans 'Universale' %}</span>{% endif %}</td>
+        <td>{% if p.category %}{% trans p.category.name %}{% else %}-{% endif %}</td>
+        <td>{{ p.price }} €</td>
+        <td>
+            <form class="stock-form" method="post" action="{% url 'panel_stock_update' p.id %}">
+                {% csrf_token %}
+                <input type="number" name="quantity" min="0" value="{{ p.quantity_in_stock }}" aria-label="{% trans 'Stoku' %}">
+                <button class="btn ghost small">{% trans 'Ruaj' %}</button>
+                {% if p.quantity_in_stock == 0 %}<span class="stock-out">{% trans 'Mbaroi' %}</span>{% elif p.quantity_in_stock <= low_limit %}<span class="stock-low">{% trans 'I ulët' %}</span>{% endif %}
+            </form>
+        </td>
+        <td class="nowrap">
+            <a class="btn dark small" href="{% url 'panel_product_edit' p.id %}">{% trans 'Ndrysho' %}</a>
+            <form class="inline-form" method="post" action="{% url 'panel_product_delete' p.id %}" onsubmit="return confirm('{% trans 'Të fshihet ky produkt?' %}')">{% csrf_token %}<button class="btn danger small">{% trans 'Fshi' %}</button></form>
+        </td>
+    </tr>
+    {% empty %}<tr><td colspan="6" class="empty">{% trans 'Nuk ka produkte.' %}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

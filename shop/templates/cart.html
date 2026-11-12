@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans 'Shporta' %}{% endblock %}
+{% block container_class %}narrow{% endblock %}
+{% block content %}
+<h1 class="page-title">{% trans 'Shporta jote' %}</h1>
+{% for item in items %}
+<div class="cart-item">
+    {% if item.product.image %}<img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">{% else %}<div class="img-placeholder">{% trans 'Pa foto' %}</div>{% endif %}
+    <div class="cart-details">
+        <h3><a href="{% url 'product_detail' item.product.id %}">{{ item.product.name }}</a></h3>
+        <div class="muted">{% blocktrans with price=item.product.price sub=item.subtotal %}{{ price }} € · nëntotali {{ sub }} €{% endblocktrans %}</div>
+        {% if item.quantity > item.product.quantity_in_stock %}<div class="stock-out">{% blocktrans with n=item.product.quantity_in_stock %}Në stok ka vetëm {{ n }} copë, rregulloje sasinë.{% endblocktrans %}</div>{% endif %}
+        <form class="qty-form" method="post" action="{% url 'update_cart' item.id %}">
+            {% csrf_token %}
+            <input type="number" name="quantity" value="{{ item.quantity }}" min="0" max="{{ item.product.quantity_in_stock }}" aria-label="{% trans 'Sasia' %}">
+            <button class="btn ghost small">{% trans 'Ndrysho' %}</button>
+        </form>
+    </div>
+    <form method="post" action="{% url 'remove_from_cart' item.id %}">{% csrf_token %}<button class="btn danger small">{% trans 'Hiq' %}</button></form>
+</div>
+{% empty %}
+<p class="empty">{% trans 'Shporta është bosh.' %} <a href="{% url 'products' %}">{% trans 'Shiko produktet' %}</a></p>
+{% endfor %}
+
+{% if items %}
+<div class="cart-total">
+    <strong>{% blocktrans with total=total %}Totali: {{ total }} €{% endblocktrans %}</strong>
+    <a class="btn" href="{% url 'checkout' %}">{% trans 'Porosit' %}</a>
+</div>
+{% endif %}
+{% endblock %}

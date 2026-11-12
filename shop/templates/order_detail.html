@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% blocktrans with id=order.id %}Porosia #{{ id }}{% endblocktrans %}{% endblock %}
+{% block container_class %}narrow{% endblock %}
+{% block content %}
+<div class="panel-box">
+    <h1 style="margin-top:0">{% blocktrans with id=order.id %}Porosia #{{ id }}{% endblocktrans %} <span class="status {{ order.status }}">{{ order.get_status_display }}</span></h1>
+    <p class="muted">{{ order.created_at|date:"d.m.Y H:i" }}</p>
+    <p><strong>{{ order.full_name }}</strong><br>{{ order.address }}, {{ order.city }}<br>{% trans 'Tel' %}: {{ order.phone }}</p>
+    {% if order.note %}<p><em>{% trans 'Shënim' %}: {{ order.note }}</em></p>{% endif %}
+    <div class="table-wrap"><table class="data">
+        <tr><th>{% trans 'Produkti' %}</th><th>{% trans 'Çmimi' %}</th><th>{% trans 'Sasia' %}</th><th>{% trans 'Nëntotali' %}</th></tr>
+        {% for i in order.items.all %}<tr><td>{{ i.product_name }}</td><td>{{ i.price }} €</td><td>{{ i.quantity }}</td><td>{{ i.subtotal }} €</td></tr>{% endfor %}
+    </table></div>
+    <p class="total-line right"><strong>{% blocktrans with total=order.total %}Totali: {{ total }} €{% endblocktrans %}</strong></p>
+    <a class="btn ghost" href="{% url 'my_orders' %}">&laquo; {% trans 'Porositë' %}</a>
+    {% if order.status == 'pending' %}
+    <form class="inline-form" method="post" action="{% url 'cancel_order' order.id %}" onsubmit="return confirm('{% trans 'Të anulohet porosia?' %}')">{% csrf_token %}<button class="btn danger">{% trans 'Anulo porosinë' %}</button></form>
+    {% endif %}
+</div>
+{% endblock %}

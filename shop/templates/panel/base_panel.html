@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block chatbot %}{% endblock %}
+{% block body %}
+<div class="panel-nav"><div class="inner">
+    <a href="{% url 'panel_dashboard' %}" class="{% if section == 'dashboard' %}active{% endif %}">{% trans 'Pasqyra' %}</a>
+    <a href="{% url 'panel_products' %}" class="{% if section == 'products' %}active{% endif %}">{% trans 'Produktet & stoku' %}</a>
+    <a href="{% url 'panel_orders' %}" class="{% if section == 'orders' %}active{% endif %}">{% trans 'Porositë' %}</a>
+    <a href="/admin/shop/category/">{% trans 'Kategoritë' %}</a>
+    <a href="/admin/shop/carmake/">{% trans 'Markat & modelet' %}</a>
+</div></div>
+<main class="container">{% block panel %}{% endblock %}</main>
+{% endblock %}

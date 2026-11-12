@@ -1,0 +1,29 @@
+{% extends 'panel/base_panel.html' %}
+{% load i18n %}
+{% block title %}{% trans 'Paneli' %}{% endblock %}
+{% block panel %}
+<h1>{% trans 'Paneli i adminit' %}</h1>
+<div class="stats">
+    <div class="stat"><div class="n">{{ product_count }}</div><div class="l">{% trans 'Produkte' %}</div></div>
+    <div class="stat"><div class="n">{{ order_count }}</div><div class="l">{% trans 'Porosi gjithsej' %}</div></div>
+    {% for label, n, s in by_status %}<a class="stat {{ s }}" href="{% url 'panel_orders' %}?status={{ s }}"><div class="n">{{ n }}</div><div class="l">{{ label }}</div></a>{% endfor %}
+</div>
+<div class="two-col">
+    <div class="panel-box">
+        <h3 style="margin-top:0">{% blocktrans with n=low_limit %}Stok i ulët (≤ {{ n }}){% endblocktrans %}</h3>
+        <ul class="summary-list">
+        {% for p in low_stock %}
+        <li><a href="{% url 'panel_product_edit' p.id %}">{{ p.name }}</a><span class="{% if p.quantity_in_stock == 0 %}stock-out{% else %}stock-low{% endif %}">{% blocktrans with n=p.quantity_in_stock %}{{ n }} copë{% endblocktrans %}</span></li>
+        {% empty %}<li class="muted">{% trans 'Të gjitha produktet kanë stok të mjaftueshëm.' %}</li>{% endfor %}
+        </ul>
+    </div>
+    <div class="panel-box">
+        <h3 style="margin-top:0">{% trans 'Porositë e fundit' %}</h3>
+        <ul class="summary-list">
+        {% for o in recent_orders %}
+        <li><a href="{% url 'panel_order_detail' o.id %}">#{{ o.id }} · {{ o.user.username }}</a><span class="status {{ o.status }}">{{ o.get_status_display }}</span></li>
+        {% empty %}<li class="muted">{% trans 'Ende nuk ka porosi.' %}</li>{% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

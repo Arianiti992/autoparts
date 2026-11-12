@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans 'Produktet' %}{% endblock %}
+{% block content %}
+<h1 class="page-title">{% trans 'Produktet' %}</h1>
+
+<form class="filters" method="get">
+    {% csrf_token %}
+    <h3>{% trans 'Kërko dhe filtro' %}</h3>
+    <label for="q">{% trans 'Fjala kyçe' %}</label>
+    <input type="search" id="q" name="q" value="{{ q }}" placeholder="{% trans 'p.sh. disqe, filter, bateri' %}">
+    <div class="filters-grid">
+        <div>
+            <label for="f-cat">{% trans 'Kategoria' %}</label>
+            <select name="category" id="f-cat">
+                <option value="">{% trans 'Të gjitha' %}</option>
+                {% for c in categories %}<option value="{{ c.id }}" {% if sel_category == c.id %}selected{% endif %}>{% trans c.name %}</option>{% endfor %}
+            </select>
+        </div>
+        {% include '_vehicle_filter.html' %}
+    </div>
+    <div class="filters-actions">
+        <button class="btn" type="submit">{% trans 'Kërko' %}</button>
+        <a class="btn ghost" href="{% url 'products' %}">{% trans 'Pastro' %}</a>
+    </div>
+</form>
+
+{% if sel_model or sel_make or sel_year %}
+<div class="vehicle-note">{% trans 'Po shfaqen pjesët që i përshtaten veturës tënde' %}{% if vehicle %}: <strong>{{ vehicle }}</strong>{% endif %}{% if sel_year %} ({{ sel_year }}){% endif %}{% trans ', plus pjesët universale.' %}</div>
+{% endif %}
+
+<div class="products-grid">
+    {% for p in page %}{% include '_product_card.html' %}{% empty %}
+    <p class="empty" style="grid-column:1/-1">{% trans 'Nuk u gjet asnjë produkt. Provo të heqësh disa filtra.' %}</p>
+    {% endfor %}
+</div>
+
+{% if page.has_other_pages %}
+<div class="pagination">
+    {% if page.has_previous %}<a class="btn ghost small" href="?{{ querystring }}&page={{ page.previous_page_number }}">&laquo; {% trans 'Para' %}</a>{% endif %}
+    <span class="muted">{% blocktrans with n=page.number total=page.paginator.num_pages %}Faqja {{ n }} nga {{ total }}{% endblocktrans %}</span>
+    {% if page.has_next %}<a class="btn ghost small" href="?{{ querystring }}&page={{ page.next_page_number }}">{% trans 'Pas' %} &raquo;</a>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

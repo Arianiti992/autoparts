@@ -1,0 +1,667 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "Ballina"
+msgstr "Home"
+
+msgid "Pjesë këmbimi për çdo veturë"
+msgstr "Spare parts for every car"
+
+msgid "Gjej pjesët për makinën tënde"
+msgstr "Find the parts for your car"
+
+msgid "Zgjidh markën, modelin dhe vitin dhe shiko vetëm pjesët që i përshtaten veturës tënde."
+msgstr "Pick the make, model and year and see only the parts that fit your car."
+
+msgid "Kërko sipas veturës"
+msgstr "Search by vehicle"
+
+msgid "Kërko pjesë"
+msgstr "Search parts"
+
+msgid "Kategoritë"
+msgstr "Categories"
+
+msgid "Produktet më të reja"
+msgstr "Newest products"
+
+msgid "Nuk ka produkte."
+msgstr "No products."
+
+msgid "Shporta"
+msgstr "Cart"
+
+msgid "Shporta jote"
+msgstr "Your cart"
+
+msgid "Pa foto"
+msgstr "No photo"
+
+msgid "Sasia"
+msgstr "Quantity"
+
+msgid "Ndrysho"
+msgstr "Change"
+
+msgid "Hiq"
+msgstr "Remove"
+
+msgid "Shporta është bosh."
+msgstr "Your cart is empty."
+
+msgid "Shiko produktet"
+msgstr "Browse products"
+
+msgid "Porosit"
+msgstr "Place order"
+
+msgid "%(price)s € · nëntotali %(sub)s €"
+msgstr "%(price)s € · subtotal %(sub)s €"
+
+msgid "Në stok ka vetëm %(n)s copë, rregulloje sasinë."
+msgstr "Only %(n)s in stock, please adjust the quantity."
+
+msgid "Totali: %(total)s €"
+msgstr "Total: %(total)s €"
+
+msgid "Rreth nesh"
+msgstr "About us"
+
+msgid "Rreth AutoParts"
+msgstr "About AutoParts"
+
+msgid "AutoParts ofron pjesë këmbimi cilësore me dërgesë të shpejtë dhe shërbim të besueshëm. Misioni ynë është ta bëjmë mirëmbajtjen e veturës të lehtë për këdo."
+msgstr "AutoParts offers quality spare parts with fast delivery and reliable service. Our mission is to make car maintenance easy for everyone."
+
+msgid "Zgjidh markën, modelin dhe vitin e veturës tënde dhe shiko vetëm pjesët që i përshtaten. Nëse nuk je i sigurt, pyet asistentin tonë (butoni poshtë djathtas)."
+msgstr "Choose your car's make, model and year and see only the parts that fit. If you're not sure, ask our assistant (button at the bottom right)."
+
+msgid "Kyçja"
+msgstr "Sign in"
+
+msgid "Pjesë origjinale për veturën tënde. Dërgesë e shpejtë."
+msgstr "Genuine parts for your car. Fast delivery."
+
+msgid "Kyçu"
+msgstr "Sign in"
+
+msgid "Username"
+msgstr "Username"
+
+msgid "Fjalëkalimi"
+msgstr "Password"
+
+msgid "Nuk ke llogari?"
+msgstr "Don't have an account?"
+
+msgid "Regjistrohu"
+msgstr "Sign up"
+
+msgid "Jashtë stokut"
+msgstr "Out of stock"
+
+msgid "Shto në shportë"
+msgstr "Add to cart"
+
+msgid "Vetura të përputhshme"
+msgstr "Compatible vehicles"
+
+msgid "Kjo pjesë është universale dhe i përshtatet shumicës së veturave."
+msgstr "This part is universal and fits most vehicles."
+
+msgid "Marka"
+msgstr "Make"
+
+msgid "Modeli"
+msgstr "Model"
+
+msgid "Vitet"
+msgstr "Years"
+
+msgid "Nuk ka të dhëna përputhshmërie për këtë produkt."
+msgstr "No compatibility data for this product."
+
+msgid "Lër një vlerësim"
+msgstr "Leave a review"
+
+msgid "Vlerësimi (1-5)"
+msgstr "Rating (1-5)"
+
+msgid "Komenti"
+msgstr "Comment"
+
+msgid "Dërgo"
+msgstr "Send"
+
+msgid "Vlerësimet"
+msgstr "Reviews"
+
+msgid "Ende nuk ka vlerësime."
+msgstr "No reviews yet."
+
+msgid "Vetëm %(n)s në stok"
+msgstr "Only %(n)s in stock"
+
+msgid "Në stok (%(n)s copë)"
+msgstr "In stock (%(n)s)"
+
+msgid "Kontakt"
+msgstr "Contact"
+
+msgid "Na kontakto"
+msgstr "Contact us"
+
+msgid "Emri"
+msgstr "Name"
+
+msgid "Mesazhi"
+msgstr "Message"
+
+msgid "Dërgo mesazhin"
+msgstr "Send message"
+
+msgid "Regjistrimi"
+msgstr "Sign up"
+
+msgid "Krijo llogarinë dhe porosit pjesët për makinën tënde."
+msgstr "Create an account and order parts for your car."
+
+msgid "Fjalëkalimi (min. 6 karaktere)"
+msgstr "Password (min. 6 characters)"
+
+msgid "Konfirmo fjalëkalimin"
+msgstr "Confirm password"
+
+msgid "Krijo llogarinë"
+msgstr "Create account"
+
+msgid "Ke llogari?"
+msgstr "Already have an account?"
+
+msgid "Ndrysho temën"
+msgstr "Toggle theme"
+
+msgid "Të gjitha"
+msgstr "All"
+
+msgid "Viti"
+msgstr "Year"
+
+msgid "Çdo vit"
+msgstr "Any year"
+
+msgid "Porositë e mia"
+msgstr "My orders"
+
+msgid "Data"
+msgstr "Date"
+
+msgid "Artikuj"
+msgstr "Items"
+
+msgid "Totali"
+msgstr "Total"
+
+msgid "Statusi"
+msgstr "Status"
+
+msgid "Shiko"
+msgstr "View"
+
+msgid "Nuk ke bërë ende asnjë porosi."
+msgstr "You haven't placed any orders yet."
+
+msgid "Përfundo porosinë"
+msgstr "Complete your order"
+
+msgid "Të dhënat e dërgesës"
+msgstr "Delivery details"
+
+msgid "Konfirmo porosinë"
+msgstr "Confirm order"
+
+msgid "Përmbledhja"
+msgstr "Summary"
+
+msgid "Pagesa bëhet në dorëzim. Statusin e porosisë e ndjek te “Porositë”."
+msgstr "Payment is on delivery. Track your order status under “Orders”."
+
+msgid "Në stok"
+msgstr "In stock"
+
+msgid "Universale"
+msgstr "Universal"
+
+msgid "Detajet"
+msgstr "Details"
+
+msgid "Tel"
+msgstr "Tel"
+
+msgid "Shënim"
+msgstr "Note"
+
+msgid "Produkti"
+msgstr "Product"
+
+msgid "Çmimi"
+msgstr "Price"
+
+msgid "Nëntotali"
+msgstr "Subtotal"
+
+msgid "Porositë"
+msgstr "Orders"
+
+msgid "Të anulohet porosia?"
+msgstr "Cancel this order?"
+
+msgid "Anulo porosinë"
+msgstr "Cancel order"
+
+msgid "Porosia #%(id)s"
+msgstr "Order #%(id)s"
+
+msgid "Menuja"
+msgstr "Menu"
+
+msgid "Produktet"
+msgstr "Products"
+
+msgid "Paneli"
+msgstr "Panel"
+
+msgid "Dil"
+msgstr "Log out"
+
+msgid "Hap asistentin"
+msgstr "Open assistant"
+
+msgid "Asistenti i pjesëve"
+msgstr "Parts assistant"
+
+msgid "Përshëndetje! Më trego markën, modelin dhe vitin e veturës dhe pjesën që të duhet, p.sh. “më duhen frena për Golf 5, 2006”."
+msgstr "Hello! Tell me your car's make, model and year and the part you need, e.g. “I need brakes for a Golf 5, 2006”."
+
+msgid "Po kërkoj…"
+msgstr "Searching…"
+
+msgid "Ndodhi një gabim."
+msgstr "Something went wrong."
+
+msgid "Nuk u lidha me serverin. Provo përsëri."
+msgstr "Could not reach the server. Please try again."
+
+msgid "në stok"
+msgstr "in stock"
+
+msgid "jashtë stokut"
+msgstr "out of stock"
+
+msgid "Mbyll"
+msgstr "Close"
+
+msgid "p.sh. më duhen frena për Golf, 2006"
+msgstr "e.g. I need brakes for a Golf, 2006"
+
+msgid "Konfirmo emailin"
+msgstr "Confirm your email"
+
+msgid "Edhe një hap: konfirmo emailin dhe llogaria krijohet."
+msgstr "One more step: confirm your email and your account is created."
+
+msgid "Emaili nuk është konfiguruar: kodi shfaqet vetëm në terminal. Vendos EMAIL_HOST_PASSWORD te .env dhe rinis serverin."
+msgstr "Email is not configured: the code only appears in the terminal. Set EMAIL_HOST_PASSWORD in .env and restart the server."
+
+msgid "Kodi i verifikimit"
+msgstr "Verification code"
+
+msgid "Konfirmo"
+msgstr "Confirm"
+
+msgid "Dërgo kodin përsëri"
+msgstr "Resend code"
+
+msgid "Ndrysho emailin"
+msgstr "Change email"
+
+msgid "Të dërguam një kod 6-shifror te %(email)s. Kodi vlen %(minutes)s minuta."
+msgstr "We sent a 6-digit code to %(email)s. The code is valid for %(minutes)s minutes."
+
+msgid "Kërko dhe filtro"
+msgstr "Search & filter"
+
+msgid "Fjala kyçe"
+msgstr "Keyword"
+
+msgid "p.sh. disqe, filter, bateri"
+msgstr "e.g. discs, filter, battery"
+
+msgid "Kategoria"
+msgstr "Category"
+
+msgid "Kërko"
+msgstr "Search"
+
+msgid "Pastro"
+msgstr "Clear"
+
+msgid "Po shfaqen pjesët që i përshtaten veturës tënde"
+msgstr "Showing parts that fit your vehicle"
+
+msgid ", plus pjesët universale."
+msgstr ", plus universal parts."
+
+msgid "Nuk u gjet asnjë produkt. Provo të heqësh disa filtra."
+msgstr "No products found. Try removing some filters."
+
+msgid "Para"
+msgstr "Previous"
+
+msgid "Pas"
+msgstr "Next"
+
+msgid "Faqja %(n)s nga %(total)s"
+msgstr "Page %(n)s of %(total)s"
+
+msgid "Paneli i adminit"
+msgstr "Admin panel"
+
+msgid "Produkte"
+msgstr "Products"
+
+msgid "Porosi gjithsej"
+msgstr "Total orders"
+
+msgid "Të gjitha produktet kanë stok të mjaftueshëm."
+msgstr "All products have enough stock."
+
+msgid "Porositë e fundit"
+msgstr "Recent orders"
+
+msgid "Ende nuk ka porosi."
+msgstr "No orders yet."
+
+msgid "Stok i ulët (≤ %(n)s)"
+msgstr "Low stock (≤ %(n)s)"
+
+msgid "%(n)s copë"
+msgstr "%(n)s pcs"
+
+msgid "Të gjitha statuset"
+msgstr "All statuses"
+
+msgid "Klienti"
+msgstr "Customer"
+
+msgid "Telefoni"
+msgstr "Phone"
+
+msgid "Qyteti"
+msgstr "City"
+
+msgid "Hap"
+msgstr "Open"
+
+msgid "Nuk ka porosi."
+msgstr "No orders."
+
+msgid "Pasqyra"
+msgstr "Overview"
+
+msgid "Produktet & stoku"
+msgstr "Products & stock"
+
+msgid "Markat & modelet"
+msgstr "Makes & models"
+
+msgid "Porosia është anuluar dhe stoku u kthye. Nuk mund të rihapet."
+msgstr "The order was cancelled and stock was restored. It cannot be reopened."
+
+msgid "Ruaj statusin"
+msgstr "Save status"
+
+msgid "Anulimi e kthen automatikisht stokun e produkteve."
+msgstr "Cancelling automatically restores product stock."
+
+msgid "Ndrysho produktin"
+msgstr "Edit product"
+
+msgid "Produkt i ri"
+msgstr "New product"
+
+msgid "Rregulloji gabimet më poshtë."
+msgstr "Please fix the errors below."
+
+msgid "Çmimi (€)"
+msgstr "Price (€)"
+
+msgid "Stoku"
+msgstr "Stock"
+
+msgid "Përshkrimi"
+msgstr "Description"
+
+msgid "Fotoja"
+msgstr "Photo"
+
+msgid "Pjesë universale (i përshtatet çdo veture)"
+msgstr "Universal part (fits any vehicle)"
+
+msgid "Zgjidh modelin dhe (opsionale) vitet prej/deri. Për të hequr një rresht, shëno kutinë te “Fshi”. Modelet e reja shtohen te “Markat & modelet”."
+msgstr "Choose the model and (optionally) the from/to years. To remove a row, tick “Delete”. New models are added under “Makes & models”."
+
+msgid "Prej viti"
+msgstr "From year"
+
+msgid "Deri në vit"
+msgstr "To year"
+
+msgid "Fshi"
+msgstr "Delete"
+
+msgid "Pas ruajtjes shfaqen edhe dy rreshta të tjerë bosh për shtim."
+msgstr "After saving, two more empty rows appear for adding."
+
+msgid "Ruaj"
+msgstr "Save"
+
+msgid "Anulo"
+msgstr "Cancel"
+
+msgid "Ndrysho: %(name)s"
+msgstr "Edit: %(name)s"
+
+msgid "Kërko produkt ose kategori"
+msgstr "Search product or category"
+
+msgid "Filtro"
+msgstr "Filter"
+
+msgid "Mbaroi"
+msgstr "Sold out"
+
+msgid "I ulët"
+msgstr "Low"
+
+msgid "Të fshihet ky produkt?"
+msgstr "Delete this product?"
+
+msgid "Vetëm stok i ulët (≤ %(n)s)"
+msgstr "Low stock only (≤ %(n)s)"
+
+msgid "Përshëndetje! Më trego markën, modelin, vitin e veturës dhe pjesën që të duhet, p.sh. “më duhen frena për Golf, 2006”."
+msgstr "Hello! Tell me your car's make, model, year and the part you need, e.g. “I need brakes for a Golf, 2006”."
+
+msgid "Nuk gjeta asnjë produkt që përputhet me kërkesën. Provo me një fjalë tjetër (p.sh. frena, bateri, filter)."
+msgstr "I couldn't find any product matching your request. Try another word (e.g. brakes, battery, filter)."
+
+msgid "Gjeta këto produkte: %(names)s. Nëse më thua markën, modelin dhe vitin e veturës, i filtroj sipas makinës tënde."
+msgstr "I found these products: %(names)s. If you tell me your car's make, model and year, I'll filter them for your car."
+
+msgid "Nuk gjeta në dyqan asnjë pjesë të tillë për %(car)s. Provo një pjesë tjetër ose kontakto stafin."
+msgstr "I couldn't find any such part for %(car)s in the shop. Try another part or contact the staff."
+
+msgid "Për %(car)s i gjeta këto pjesë në dyqan: %(names)s. Shiko kartat më poshtë."
+msgstr "For %(car)s I found these parts in the shop: %(names)s. See the cards below."
+
+msgid "Këto pjesë i përshtaten %(car)s. Më trego cilën pjesë të duhet (p.sh. frena, filter, bateri) që ta ngushtoj."
+msgstr "These parts fit %(car)s. Tell me which part you need (e.g. brakes, filter, battery) so I can narrow it down."
+
+msgid "Porosia e anuluar nuk mund të rihapet."
+msgstr "A cancelled order cannot be reopened."
+
+msgid "“%(name)s” nuk ka stok të mjaftueshëm (në stok: %(n)s). Rregulloje sasinë në shportë."
+msgstr "“%(name)s” doesn't have enough stock (in stock: %(n)s). Please adjust the quantity in your cart."
+
+msgid "Kodi i verifikimit AutoParts"
+msgstr "AutoParts verification code"
+
+msgid "Kodi yt i verifikimit është: %(code)s\n\nKodi vlen %(n)s minuta. Nëse nuk e ke kërkuar ti, injoroje këtë email."
+msgstr "Your verification code is: %(code)s\n\nThe code is valid for %(n)s minutes. If you didn't request it, ignore this email."
+
+msgid "të gjitha vitet"
+msgstr "all years"
+
+msgid "Pjesë që i përshtatet çdo veture (p.sh. vaj, disa filtra)."
+msgstr "A part that fits any vehicle (e.g. oil, some filters)."
+
+msgid "Në pritje"
+msgstr "Pending"
+
+msgid "E dërguar"
+msgstr "Shipped"
+
+msgid "E pranuar"
+msgstr "Delivered"
+
+msgid "E anuluar"
+msgstr "Cancelled"
+
+msgid "deri %(year)s"
+msgstr "until %(year)s"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Emri i plotë"
+msgstr "Full name"
+
+msgid "Adresa"
+msgstr "Address"
+
+msgid "Shënim (opsional)"
+msgstr "Note (optional)"
+
+msgid "Username mund të përmbajë vetëm shkronja, numra dhe . @ + - _"
+msgstr "Username may only contain letters, numbers and . @ + - _"
+
+msgid "Ky username është i zënë. Zgjidh një tjetër."
+msgstr "This username is taken. Choose another one."
+
+msgid "Ky email është përdorur tashmë."
+msgstr "This email is already in use."
+
+msgid "Fjalëkalimet nuk përputhen."
+msgstr "Passwords do not match."
+
+msgid "Shkruaj një numër telefoni të vlefshëm (p.sh. +383 44 123 456)."
+msgstr "Enter a valid phone number (e.g. +383 44 123 456)."
+
+msgid "Username ose fjalëkalimi është i gabuar."
+msgstr "Wrong username or password."
+
+msgid "Mesazhi u dërgua. Do t’ju përgjigjemi sa më shpejt."
+msgstr "Message sent. We'll get back to you as soon as possible."
+
+msgid "Sasia nuk është e vlefshme."
+msgstr "The quantity is not valid."
+
+msgid "Mund të anulohen vetëm porositë në pritje."
+msgstr "Only pending orders can be cancelled."
+
+msgid "Stoku duhet të jetë numër jonegativ."
+msgstr "Stock must be a non-negative number."
+
+msgid "Produkti “%(name)s” u fshi."
+msgstr "Product “%(name)s” was deleted."
+
+msgid "Kodi ka skaduar. Kërko një kod të ri."
+msgstr "The code has expired. Request a new one."
+
+msgid "Vlerësimi duhet të jetë nga 1 në 5 dhe komenti nuk mund të jetë bosh."
+msgstr "The rating must be 1 to 5 and the comment cannot be empty."
+
+msgid "Faleminderit për vlerësimin!"
+msgstr "Thank you for your review!"
+
+msgid "“%(name)s” nuk ka më stok të mjaftueshëm."
+msgstr "“%(name)s” no longer has enough stock."
+
+msgid "“%(name)s” u shtua në shportë."
+msgstr "“%(name)s” was added to your cart."
+
+msgid "Porosia #%(id)s u dërgua me sukses!"
+msgstr "Order #%(id)s was placed successfully!"
+
+msgid "Porosia #%(id)s u anulua."
+msgstr "Order #%(id)s was cancelled."
+
+msgid "Shkruaj një mesazh."
+msgstr "Write a message."
+
+msgid "Stoku i “%(name)s” u ndryshua në %(n)s."
+msgstr "Stock of “%(name)s” was changed to %(n)s."
+
+msgid "Status i pavlefshëm."
+msgstr "Invalid status."
+
+msgid "Nuk u dërgua dot emaili. Provo përsëri pas pak."
+msgstr "The email could not be sent. Please try again shortly."
+
+msgid "Të dërguam një kod të ri."
+msgstr "We sent you a new code."
+
+msgid "Shumë përpjekje të gabuara. Kërko një kod të ri."
+msgstr "Too many wrong attempts. Request a new code."
+
+msgid "Kërkesë e pavlefshme."
+msgstr "Invalid request."
+
+msgid "Kodi është i gabuar."
+msgstr "The code is wrong."
+
+msgid "Në stok janë vetëm %(n)s copë të “%(name)s”."
+msgstr "Only %(n)s of “%(name)s” are in stock."
+
+msgid "Produkti “%(name)s” u ruajt."
+msgstr "Product “%(name)s” was saved."
+
+msgid "Llogaria u krijua. Tani mund të kyçesh."
+msgstr "Account created. You can sign in now."
+
+msgid "Statusi u ndryshua në “%(status)s”."
+msgstr "Status changed to “%(status)s”."
+
+msgid "Ky username ose email u përdor ndërkohë. Provo përsëri."
+msgstr "This username or email was taken in the meantime. Please try again."
+
+msgid "Frenat"
+msgstr "Brakes"
+
+msgid "Bateritë"
+msgstr "Batteries"
+
+msgid "Motori"
+msgstr "Engine"
+
+msgid "Filtrat"
+msgstr "Filters"
+
+msgid "Pezullimi"
+msgstr "Suspension"
+
+msgid "Ndriçimi"
+msgstr "Lighting"

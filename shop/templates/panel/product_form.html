@@ -1,0 +1,37 @@
+{% extends 'panel/base_panel.html' %}
+{% load i18n %}
+{% block title %}{% if product %}{% trans 'Ndrysho produktin' %}{% else %}{% trans 'Produkt i ri' %}{% endif %}{% endblock %}
+{% block panel %}
+<h1>{% if product %}{% blocktrans with name=product.name %}Ndrysho: {{ name }}{% endblocktrans %}{% else %}{% trans 'Produkt i ri' %}{% endif %}</h1>
+<form class="panel-box" method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    {% if form.errors or formset.total_error_count %}<div class="form-error box">{% trans 'Rregulloji gabimet më poshtë.' %}</div>{% endif %}
+    {% for e in form.non_field_errors %}<div class="form-error box">{{ e }}</div>{% endfor %}
+    <div class="form-row">
+        <div><label for="{{ form.name.id_for_label }}">{% trans 'Emri' %}</label>{{ form.name }}{% for e in form.name.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
+        <div><label for="{{ form.category.id_for_label }}">{% trans 'Kategoria' %}</label>{{ form.category }}{% for e in form.category.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
+        <div><label for="{{ form.price.id_for_label }}">{% trans 'Çmimi (€)' %}</label>{{ form.price }}{% for e in form.price.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
+        <div><label for="{{ form.quantity_in_stock.id_for_label }}">{% trans 'Stoku' %}</label>{{ form.quantity_in_stock }}{% for e in form.quantity_in_stock.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
+    </div>
+    <label for="{{ form.description.id_for_label }}">{% trans 'Përshkrimi' %}</label>{{ form.description }}{% for e in form.description.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+    <label for="{{ form.image.id_for_label }}">{% trans 'Fotoja' %}</label>{{ form.image }}{% for e in form.image.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+    <label class="check" style="margin-top:16px">{{ form.is_universal }} {% trans 'Pjesë universale (i përshtatet çdo veture)' %}</label>
+
+    <h3 class="block-title">{% trans 'Vetura të përputhshme' %}</h3>
+    <p class="muted small-text">{% trans 'Zgjidh modelin dhe (opsionale) vitet prej/deri. Për të hequr një rresht, shëno kutinë te “Fshi”. Modelet e reja shtohen te “Markat & modelet”.' %}</p>
+    {{ formset.management_form }}
+    {% for e in formset.non_form_errors %}<div class="form-error box">{{ e }}</div>{% endfor %}
+    <div class="table-wrap"><table class="data">
+        <tr><th>{% trans 'Modeli' %}</th><th>{% trans 'Prej viti' %}</th><th>{% trans 'Deri në vit' %}</th>{% if product %}<th>{% trans 'Fshi' %}</th>{% endif %}</tr>
+        {% for f in formset %}
+        <tr>
+            <td>{% for h in f.hidden_fields %}{{ h }}{% endfor %}{{ f.car_model }}{% for e in f.car_model.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</td>
+            <td>{{ f.year_from }}</td><td>{{ f.year_to }}</td>
+            {% if product %}<td>{% if f.instance.pk %}{{ f.DELETE }}{% endif %}</td>{% endif %}
+        </tr>
+        {% endfor %}
+    </table></div>
+    <p class="muted small-text">{% trans 'Pas ruajtjes shfaqen edhe dy rreshta të tjerë bosh për shtim.' %}</p>
+    <div class="form-actions"><button class="btn" type="submit">{% trans 'Ruaj' %}</button><a class="btn ghost" href="{% url 'panel_products' %}">{% trans 'Anulo' %}</a></div>
+</form>
+{% endblock %}

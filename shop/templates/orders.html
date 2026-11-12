@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans 'Porositë e mia' %}{% endblock %}
+{% block container_class %}narrow{% endblock %}
+{% block content %}
+<h1 class="page-title">{% trans 'Porositë e mia' %}</h1>
+{% if orders %}
+<div class="table-wrap"><table class="data">
+    <tr><th>#</th><th>{% trans 'Data' %}</th><th>{% trans 'Artikuj' %}</th><th>{% trans 'Totali' %}</th><th>{% trans 'Statusi' %}</th><th></th></tr>
+    {% for o in orders %}
+    <tr>
+        <td>{{ o.id }}</td><td>{{ o.created_at|date:"d.m.Y H:i" }}</td>
+        <td>{{ o.items.all|length }}</td><td>{{ o.total }} €</td>
+        <td><span class="status {{ o.status }}">{{ o.get_status_display }}</span></td>
+        <td><a class="btn ghost small" href="{% url 'order_detail' o.id %}">{% trans 'Shiko' %}</a></td>
+    </tr>
+    {% endfor %}
+</table></div>
+{% else %}<p class="empty">{% trans 'Nuk ke bërë ende asnjë porosi.' %} <a href="{% url 'products' %}">{% trans 'Shiko produktet' %}</a></p>{% endif %}
+{% endblock %}

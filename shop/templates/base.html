@@ -1,0 +1,97 @@
+{% load static i18n %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AutoParts{% endblock %} | AutoParts</title>
+    <script>
+        /* tema e ruajtur (ose e sistemit) vendoset para se faqja të vizatohet, që të mos pulsojë */
+        (function () {
+            try {
+                var t = localStorage.getItem('theme');
+                if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'shop/style.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+{% block nav %}
+<header class="navbar">
+    <div class="navbar-in">
+        <a class="logo" href="{% url 'home' %}" aria-label="AutoParts">
+            <svg class="logo-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+                <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="3"/>
+                <circle cx="16" cy="16" r="3.2" fill="var(--cta)"/>
+                <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 5.5v7M16 19.5v7M5.5 16h7M19.5 16h7"/></g>
+            </svg>
+            <span>Auto<b>Parts</b></span>
+        </a>
+        <div class="nav-right">
+            {% include '_tools.html' %}
+            <button class="nav-toggle" type="button" aria-label="{% trans 'Menuja' %}" aria-controls="nav-links" onclick="document.getElementById('nav-links').classList.toggle('open')">&#9776;</button>
+        </div>
+        <nav class="nav-links" id="nav-links">
+            {% with url=request.resolver_match.url_name %}
+            <a href="{% url 'home' %}" class="{% if url == 'home' %}active{% endif %}">{% trans 'Ballina' %}</a>
+            <a href="{% url 'products' %}" class="{% if url == 'products' or url == 'product_detail' %}active{% endif %}">{% trans 'Produktet' %}</a>
+            <a href="{% url 'about' %}" class="{% if url == 'about' %}active{% endif %}">{% trans 'Rreth nesh' %}</a>
+            <a href="{% url 'contact' %}" class="{% if url == 'contact' %}active{% endif %}">{% trans 'Kontakt' %}</a>
+            <a href="{% url 'cart' %}" class="{% if url == 'cart' or url == 'checkout' %}active{% endif %}">{% trans 'Shporta' %}{% if cart_count %} <span class="badge">{{ cart_count }}</span>{% endif %}</a>
+            <a href="{% url 'my_orders' %}" class="{% if url == 'my_orders' or url == 'order_detail' %}active{% endif %}">{% trans 'Porositë' %}</a>
+            {% if user.is_staff %}<a href="{% url 'panel_dashboard' %}" class="staff-link">{% trans 'Paneli' %}</a>{% endif %}
+            {% endwith %}
+            <span class="nav-user">{{ user.username }}</span>
+            <a href="{% url 'logout' %}">{% trans 'Dil' %}</a>
+        </nav>
+    </div>
+</header>
+{% endblock %}
+
+{% block messages %}
+{% if messages %}
+<div class="messages">
+    {% for m in messages %}<div class="msg {{ m.tags }}" role="status">{{ m }}</div>{% endfor %}
+</div>
+{% endif %}
+{% endblock %}
+
+{% block body %}
+<main class="container {% block container_class %}{% endblock %}">
+    {% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+    <div class="road" aria-hidden="true"></div>
+    <p>&copy; AutoParts &middot; {% trans 'Pjesë këmbimi për çdo veturë' %}</p>
+</footer>
+{% endblock %}
+
+{% block chatbot %}
+{% if user.is_authenticated %}
+<button class="chat-fab" id="chat-fab" type="button" aria-label="{% trans 'Hap asistentin' %}" title="{% trans 'Asistenti i pjesëve' %}">
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" fill="currentColor"/><circle cx="8" cy="10.5" r="1.3" fill="var(--brand)"/><circle cx="12" cy="10.5" r="1.3" fill="var(--brand)"/><circle cx="16" cy="10.5" r="1.3" fill="var(--brand)"/></svg>
+</button>
+<div class="chat-box" id="chat-box" data-url="{% url 'chatbot' %}"
+     data-greeting="{% trans 'Përshëndetje! Më trego markën, modelin dhe vitin e veturës dhe pjesën që të duhet, p.sh. “më duhen frena për Golf 5, 2006”.' %}"
+     data-wait="{% trans 'Po kërkoj…' %}"
+     data-error-generic="{% trans 'Ndodhi një gabim.' %}"
+     data-error-net="{% trans 'Nuk u lidha me serverin. Provo përsëri.' %}"
+     data-in-stock="{% trans 'në stok' %}" data-out-stock="{% trans 'jashtë stokut' %}">
+    <div class="chat-head"><strong>{% trans 'Asistenti i pjesëve' %}</strong><button type="button" id="chat-close" aria-label="{% trans 'Mbyll' %}">&times;</button></div>
+    <div class="chat-log" id="chat-log"></div>
+    <form class="chat-form" id="chat-form">
+        <input type="text" id="chat-input" placeholder="{% trans 'p.sh. më duhen frena për Golf, 2006' %}" maxlength="500" autocomplete="off" required>
+        <button class="btn" type="submit">{% trans 'Dërgo' %}</button>
+    </form>
+</div>
+{% csrf_token %}
+<script src="{% static 'shop/chatbot.js' %}"></script>
+{% endif %}
+{% endblock %}
+<script src="{% static 'shop/theme.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{% extends 'panel/base_panel.html' %}
+{% load i18n %}
+{% block title %}{% blocktrans with id=order.id %}Porosia #{{ id }}{% endblocktrans %}{% endblock %}
+{% block panel %}
+<h1>{% blocktrans with id=order.id %}Porosia #{{ id }}{% endblocktrans %} <span class="status {{ order.status }}">{{ order.get_status_display }}</span></h1>
+<div class="two-col">
+    <div class="panel-box">
+        <h3 style="margin-top:0">{% trans 'Klienti' %}</h3>
+        <p><strong>{{ order.full_name }}</strong> ({{ order.user.username }})<br>{% trans 'Tel' %}: {{ order.phone }}<br>{{ order.address }}, {{ order.city }}</p>
+        {% if order.note %}<p><em>{% trans 'Shënim' %}: {{ order.note }}</em></p>{% endif %}
+        <p class="muted">{{ order.created_at|date:"d.m.Y H:i" }}</p>
+    </div>
+    <div class="panel-box">
+        <h3 style="margin-top:0">{% trans 'Statusi' %}</h3>
+        {% if order.status == 'cancelled' %}
+            <p class="muted">{% trans 'Porosia është anuluar dhe stoku u kthye. Nuk mund të rihapet.' %}</p>
+        {% else %}
+        <form method="post">
+            {% csrf_token %}
+            <select name="status" aria-label="{% trans 'Statusi' %}">{% for v, l in statuses %}<option value="{{ v }}" {% if order.status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+            <button class="btn" style="margin-top:12px">{% trans 'Ruaj statusin' %}</button>
+            <p class="muted small-text">{% trans 'Anulimi e kthen automatikisht stokun e produkteve.' %}</p>
+        </form>
+        {% endif %}
+    </div>
+</div>
+<div class="table-wrap" style="margin-top:20px"><table class="data">
+    <tr><th>{% trans 'Produkti' %}</th><th>{% trans 'Çmimi' %}</th><th>{% trans 'Sasia' %}</th><th>{% trans 'Nëntotali' %}</th></tr>
+    {% for i in order.items.all %}<tr><td>{{ i.product_name }}</td><td>{{ i.price }} €</td><td>{{ i.quantity }}</td><td>{{ i.subtotal }} €</td></tr>{% endfor %}
+</table></div>
+<p class="total-line right"><strong>{% blocktrans with total=order.total %}Totali: {{ total }} €{% endblocktrans %}</strong></p>
+<a class="btn ghost" href="{% url 'panel_orders' %}">&laquo; {% trans 'Porositë' %}</a>
+{% endblock %}

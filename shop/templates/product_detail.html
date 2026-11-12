@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block container_class %}narrow{% endblock %}
+{% block content %}
+<div class="panel-box">
+<div class="detail">
+    <div class="detail-media">{% if product.image %}<img class="product-img" src="{{ product.image.url }}" alt="{{ product.name }}">{% else %}<div class="img-placeholder tall">{% trans 'Pa foto' %}</div>{% endif %}</div>
+    <div>
+        <h1>{{ product.name }}</h1>
+        {% if product.category %}<a class="tag tone-{{ product.category_id }}" href="{% url 'products' %}?category={{ product.category_id }}">{% trans product.category.name %}</a>{% endif %}
+        <p>{{ product.description }}</p>
+        <div class="price-lg">{{ product.price }} €</div>
+        {% if product.quantity_in_stock == 0 %}<span class="pill out">{% trans 'Jashtë stokut' %}</span>
+        {% elif product.quantity_in_stock <= 5 %}<span class="pill low">{% blocktrans with n=product.quantity_in_stock %}Vetëm {{ n }} në stok{% endblocktrans %}</span>
+        {% else %}<span class="pill ok">{% blocktrans with n=product.quantity_in_stock %}Në stok ({{ n }} copë){% endblocktrans %}</span>{% endif %}
+        <form method="post" action="{% url 'add_to_cart' product.id %}" style="margin-top:16px">
+            {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <button class="btn" {% if not product.in_stock %}disabled{% endif %}>{% trans 'Shto në shportë' %}</button>
+        </form>
+    </div>
+</div>
+
+<h3 class="block-title">{% trans 'Vetura të përputhshme' %}</h3>
+{% if product.is_universal %}<p>{% trans 'Kjo pjesë është universale dhe i përshtatet shumicës së veturave.' %}</p>{% endif %}
+{% if compatibilities %}
+<div class="table-wrap"><table class="data">
+    <tr><th>{% trans 'Marka' %}</th><th>{% trans 'Modeli' %}</th><th>{% trans 'Vitet' %}</th></tr>
+    {% for c in compatibilities %}<tr><td>{{ c.car_model.make.name }}</td><td>{{ c.car_model.name }}</td><td>{{ c.years }}</td></tr>{% endfor %}
+</table></div>
+{% elif not product.is_universal %}<p class="muted">{% trans 'Nuk ka të dhëna përputhshmërie për këtë produkt.' %}</p>{% endif %}
+
+<h3 class="block-title">{% trans 'Lër një vlerësim' %}</h3>
+<form method="post">
+    {% csrf_token %}
+    <label for="rating">{% trans 'Vlerësimi (1-5)' %}</label>
+    <input type="number" id="rating" name="rating" min="1" max="5" required>
+    <label for="comment">{% trans 'Komenti' %}</label>
+    <textarea id="comment" name="comment" rows="3" required></textarea>
+    <button class="btn dark" type="submit" style="margin-top:12px">{% trans 'Dërgo' %}</button>
+</form>
+
+<h3 class="block-title">{% trans 'Vlerësimet' %}</h3>
+{% for r in reviews %}
+<div class="review-item"><strong>{{ r.user.username }}</strong> · {{ r.rating }}/5 <span class="muted">· {{ r.created_at|date:"d.m.Y" }}</span><p>{{ r.comment }}</p></div>
+{% empty %}<p class="muted">{% trans 'Ende nuk ka vlerësime.' %}</p>{% endfor %}
+</div>
+{% endblock %}

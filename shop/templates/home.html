@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans 'Ballina' %}{% endblock %}
+{% block body %}
+<section class="hero">
+    <div class="hero-in">
+        <p class="eyebrow">{% trans 'Pjesë këmbimi për çdo veturë' %}</p>
+        <h1>{% trans 'Gjej pjesët për makinën tënde' %}</h1>
+        <p class="lead">{% trans 'Zgjidh markën, modelin dhe vitin dhe shiko vetëm pjesët që i përshtaten veturës tënde.' %}</p>
+    </div>
+    <div class="road" aria-hidden="true"></div>
+</section>
+<main class="container pull-up">
+    <form class="filters finder" method="get" action="{% url 'products' %}">
+        <h3>{% trans 'Kërko sipas veturës' %}</h3>
+        <div class="filters-grid">
+            {% include '_vehicle_filter.html' %}
+            <div class="grid-btn"><button class="btn block" type="submit">{% trans 'Kërko pjesë' %}</button></div>
+        </div>
+    </form>
+
+    <h2 class="section-title">{% trans 'Kategoritë' %}</h2>
+    <div class="chips">
+        {% for c in categories %}<a class="chip tone-{{ c.id }}" href="{% url 'products' %}?category={{ c.id }}"><span class="dot"></span>{% trans c.name %} <small>{{ c.n }}</small></a>{% endfor %}
+    </div>
+
+    <h2 class="section-title">{% trans 'Produktet më të reja' %}</h2>
+    <div class="products-grid">
+        {% for p in products %}{% include '_product_card.html' %}{% empty %}<p class="empty">{% trans 'Nuk ka produkte.' %}</p>{% endfor %}
+    </div>
+</main>
+<footer class="site-footer"><p>&copy; AutoParts &middot; {% trans 'Pjesë këmbimi për çdo veturë' %}</p></footer>
+{% endblock %}
